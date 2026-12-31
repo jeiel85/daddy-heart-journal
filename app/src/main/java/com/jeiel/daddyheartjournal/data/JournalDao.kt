@@ -5,16 +5,9 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface JournalDao {
-    @Query("SELECT * FROM people ORDER BY id") fun people(): Flow<List<Person>>
-    @Query("SELECT * FROM letters ORDER BY date DESC, id DESC") fun letters(): Flow<List<Letter>>
-    @Query("SELECT * FROM letter_people ORDER BY letterId, personId") fun addresses(): Flow<List<Address>>
-    @Query("SELECT * FROM voices ORDER BY id") fun voices(): Flow<List<Voice>>
-    @Query("SELECT * FROM pictures ORDER BY id") fun pictures(): Flow<List<Picture>>
-
     @Query("SELECT * FROM people ORDER BY id") suspend fun peopleOnce(): List<Person>
     @Query("SELECT * FROM letters ORDER BY date DESC, id DESC") suspend fun lettersOnce(): List<Letter>
     @Query("SELECT * FROM letter_people ORDER BY letterId, personId") suspend fun addressesOnce(): List<Address>

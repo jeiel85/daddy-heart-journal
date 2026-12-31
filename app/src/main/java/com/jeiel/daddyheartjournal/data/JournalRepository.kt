@@ -2,7 +2,8 @@ package com.jeiel.daddyheartjournal.data
 
 import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.map
 
 /** 지운 글과 거기 딸린 것. 되돌릴 때 쓴다. */
 data class RemovedLetter(val letter: Letter, val addresses: List<Address>, val voices: List<Voice>, val pictures: List<Picture>) {
@@ -14,7 +15,8 @@ data class RemovedPerson(val person: Person, val addresses: List<Address>)
 class JournalRepository(private val db: AppDatabase) {
     private val dao = db.dao()
 
-    val data: Flow<JournalData> = combine(dao.people(), dao.letters(), dao.addresses(), dao.voices(), dao.pictures(), ::JournalData)
+    /** 무엇이든 바뀌면 다섯 표를 한 번에 다시 읽는다. 표마다 따로 읽어 합치면 서로 맞지 않는 순간이 섞인다. */
+    val data: Flow<JournalData> = db.invalidationTracker.createFlow("people", "letters", "letter_people", "voices", "pictures").conflate().map { snapshot() }
 
     suspend fun snapshot(): JournalData = db.withTransaction { JournalData(dao.peopleOnce(), dao.lettersOnce(), dao.addressesOnce(), dao.voicesOnce(), dao.picturesOnce()) }
 
