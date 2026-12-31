@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">아빠의 기록장</string>
+    <string name="shortcut_record">말로 남기기</string>
 </resources>
