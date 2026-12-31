@@ -33,6 +33,8 @@ import com.jeiel.daddyheartjournal.data.Voice
 import com.jeiel.daddyheartjournal.domain.Days
 import com.jeiel.daddyheartjournal.domain.Questions
 import com.jeiel.daddyheartjournal.viewmodel.JournalViewModel
+import kotlinx.coroutines.job
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -257,5 +259,23 @@ class AppFlowTest {
         assertEquals("a.m4a", app.media.file(back.file).readText())
         wait("남은 파일 정리") { File(app.filesDir, "media").list()!!.toList() == listOf(back.file) }
         assertFalse(File(app.cacheDir, "restore").exists())
+    }
+
+    /** 되살리기를 누르면 창이 닫히면서 취소도 불린다. 그 취소가 되살리기보다 먼저 돌아도 풀어 둔 파일이 남아 있어야 한다. */
+    @Test
+    fun closingTheDialogAfterConfirmingKeepsTheUnpackedFiles() {
+        put(JournalData(letters = listOf(Letter(1, "바다", date = "2026-01-01")), voices = listOf(Voice(1, 1, file("a.m4a"), 3000, "123"))))
+        val backup = Uri.fromFile(File(app.cacheDir, "backup.zip"))
+        open()
+        vm().createBackup(backup)
+        waitFor("백업했어요")
+        vm().openBackup(backup)
+        waitFor("이 백업으로 되살릴까요?")
+        val unpacked = File(app.cacheDir, "restore")
+        val before = app.scope.coroutineContext.job.children.toSet()
+        val vm = vm()
+        scenario!!.onActivity { vm.restoreRequest.value = null; vm.cancelRestore() }
+        runBlocking { (app.scope.coroutineContext.job.children.toSet() - before).toList().joinAll() }
+        assertTrue(unpacked.walk().any { it.isFile })
     }
 }
