@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background_color">#F6E0BE</color>
-    <color name="brand_espresso">#5A3828</color>
-    <color name="brand_terracotta">#B76745</color>
-    <color name="brand_cream">#FFF7EC</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="window_background">#FFE9EEF4</color>
 </resources>

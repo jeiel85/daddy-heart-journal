@@ -1,8 +1,16 @@
 <ko-KR>
-아빠의 기록장 첫 릴리즈입니다.
-가족에게 남기고 싶은 글과 목소리를 기기 안에 저장하고, 가족별 기록, 마음 태그, 타임캡슐, PIN 잠금으로 소중한 이야기를 차분히 보관할 수 있습니다.
+처음부터 새로 만들었습니다. 1.0과는 다른 앱으로 설치되며, 1.0의 기록은 옮겨지지 않습니다.
+- 쓰는 대로 저장되고, 말로도 남길 수 있습니다
+- 아이의 생일에 맞춰 편지를 봉해 두면 그날 알려 드립니다
+- 무엇을 쓸지 떠오르지 않을 때 고를 질문을 넣었습니다
+- 목소리까지 든 웹 문서나 PDF로 건네면 앱 없이도 열립니다
+- 사진과 목소리까지 담는 백업을 넣었습니다
 </ko-KR>
 <en-US>
-Initial release of Daddy Heart Journal.
-Save letters and optional voice memories on device, organize them by family member and emotion tag, protect them with a PIN, and prepare time-capsule messages for meaningful future dates.
+Rebuilt from the ground up. It installs as a separate app from 1.0, and records from 1.0 are not carried over.
+- Everything saves as you write, or just record your voice
+- Seal a letter until a birthday and get a reminder that morning
+- Questions to pick from when you do not know what to write
+- Send a letter as a web page with your voice inside, or as a PDF
+- A backup that includes photos and recordings
 </en-US>

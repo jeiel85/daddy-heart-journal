@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_mic"
+        android:shortcutId="record"
+        android:shortcutLongLabel="@string/shortcut_record"
+        android:shortcutShortLabel="@string/shortcut_record">
+        <intent
+            android:action="com.jeiel.daddyheartjournal.RECORD"
+            android:targetClass="com.jeiel.daddyheartjournal.MainActivity"
+            android:targetPackage="com.jeiel85.daddyheartjournal" />
+    </shortcut>
+</shortcuts>

@@ -1,49 +1,68 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>개인정보처리방침 | 아빠의 기록장</title>
-    <meta name="description" content="아빠의 기록장 개인정보처리방침">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>아빠의 기록장 개인정보처리방침</title>
+    <meta name="description" content="아빠의 기록장은 정보를 모으거나 보내지 않습니다" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <meta property="og:title" content="아빠의 기록장" />
+    <meta property="og:description" content="아빠의 기록장은 정보를 모으거나 보내지 않습니다" />
+    <meta property="og:image" content="https://jeiel85.github.io/daddy-heart-journal/assets/feature-graphic.png" />
     <style>
-      body {
-        max-width: 860px;
-        margin: 0 auto;
-        padding: 48px 20px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #2f211b;
-        background: #fff7ec;
-        line-height: 1.7;
-      }
-      a { color: #5a3828; font-weight: 700; }
-      h1, h2 { line-height: 1.25; }
-      section { border-top: 1px solid rgba(90, 56, 40, 0.16); padding: 24px 0; }
+      :root { color-scheme: light dark; --paper: #e9eef4; --ink: #16243a; --soft: #4c5b73; --line: #c5d0dd; }
+      @media (prefers-color-scheme: dark) { :root { --paper: #0f1624; --ink: #e6ecf5; --soft: #9faec4; --line: #2e3a4f; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 Pretendard, "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+      main { max-width: 960px; margin: 0 auto; padding: 56px 24px 72px; }
+      header { display: flex; align-items: center; gap: 20px; }
+      header img { width: 84px; height: 84px; }
+      h1 { margin: 0; font-size: 34px; line-height: 1.25; }
+      header p { margin: 4px 0 0; color: var(--soft); }
+      .shots { display: flex; gap: 16px; overflow-x: auto; margin: 40px -24px; padding: 0 24px; }
+      .shots img { height: 540px; border: 1px solid var(--line); border-radius: 14px; }
+      h2 { margin: 48px 0 12px; font-size: 22px; }
+      ul { margin: 0; padding-left: 20px; }
+      li { margin: 8px 0; }
+      a { color: inherit; }
+      footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
     </style>
   </head>
   <body>
-    <a href="./">← 아빠의 기록장</a>
-    <h1>개인정보처리방침</h1>
-    <p>시행일: 2026년 6월 15일</p>
-    <section>
-      <h2>수집하는 정보</h2>
-      <p>아빠의 기록장은 서버 계정, 광고 식별자, 분석 이벤트를 수집하지 않습니다. 사용자가 작성한 글, 가족 구성원 이름, 태그, 음성 파일은 앱 기능 제공을 위해 사용자의 기기 내부에 저장됩니다.</p>
-    </section>
-    <section>
-      <h2>권한 사용</h2>
-      <p>마이크 권한은 사용자가 음성 기록을 직접 남길 때만 사용합니다. 녹음 파일은 기기 내부 앱 저장소에 보관됩니다.</p>
-    </section>
-    <section>
-      <h2>제3자 제공 및 서버 전송</h2>
-      <p>앱은 광고 SDK, 분석 SDK, 클라우드 동기화, 외부 서버 업로드 기능을 포함하지 않습니다.</p>
-    </section>
-    <section>
-      <h2>백업</h2>
-      <p>민감한 가족 기록 보호를 위해 Android 자동 백업과 기기 이전 백업에서 앱 데이터를 제외하도록 설정합니다. 별도 보관이 필요한 경우 사용자가 직접 앱 내 텍스트 복사 기능을 사용할 수 있습니다.</p>
-    </section>
-    <section>
+    <main>
+      <p><a href="index.html">아빠의 기록장</a></p>
+      <h1>개인정보처리방침</h1>
+      <p>고친 날: 2026년 12월 31일 (2.0.0부터 적용)</p>
+
+      <h2>모으는 정보가 없습니다</h2>
+      <p>이 앱에는 인터넷 권한이 없습니다. 적은 내용을 개발자나 다른 곳으로 보내지 않고, 회원 가입, 광고, 분석 도구도 없습니다.</p>
+
+      <h2>휴대폰 안에 저장하는 것</h2>
+      <ul>
+        <li>글의 제목과 내용, 쓴 날, 꼬리표, 고른 질문, 봉한 편지를 열 날</li>
+        <li>받는 사람의 이름, 사이, 생일</li>
+        <li>녹음한 목소리와 글에 넣은 사진</li>
+        <li>알림과 잠금 같은 설정</li>
+      </ul>
+      <p>사진은 줄여서 앱 안에 따로 저장하고, 이때 사진에 들어 있던 위치 등 부가 정보를 지웁니다. 원래 사진은 갤러리에 그대로 남습니다.</p>
+
+      <h2>파일로 내보내거나 보낼 때</h2>
+      <p>백업, 웹 문서, PDF는 사용자가 고른 곳에만 만들고, '보내기'는 사용자가 고른 앱에만 파일을 건넵니다. 구글 드라이브나 메신저처럼 인터넷을 쓰는 곳을 고르면 그 서비스가 파일을 다룹니다. 이 파일에는 암호가 걸려 있지 않습니다.</p>
+      <p>안드로이드의 자동 백업과 기기 이전에서는 이 앱의 내용을 뺐습니다. 새 휴대폰으로 옮기려면 앱에서 백업 파일을 만들어야 합니다.</p>
+
+      <h2>권한</h2>
+      <ul>
+        <li>마이크: '말로 남기기'를 눌러 녹음하는 동안에만 씁니다. 앱이 화면에서 사라지면 녹음을 멈춥니다. 허용하지 않아도 글은 쓸 수 있습니다.</li>
+        <li>알림: 봉한 편지를 열 날과 다가오는 생일을 알리는 데 씁니다. 알림에 글의 내용은 적지 않습니다.</li>
+        <li>부팅 완료 받기: 휴대폰을 다시 켠 뒤 예약한 알림을 되살리는 데 씁니다.</li>
+      </ul>
+      <p>앱 잠금은 휴대폰의 화면 잠금을 이용합니다(생체 인식 사용 권한). 지문과 PIN은 휴대폰이 확인하며 앱은 그 값을 알 수 없습니다.</p>
+
+      <h2>지우기</h2>
+      <p>앱의 '더보기'에서 글과 사진, 목소리를 모두 지울 수 있고, 앱을 삭제하면 저장된 내용도 함께 지워집니다. 따로 만든 백업·웹 문서·PDF 파일은 직접 지워야 합니다.</p>
+
       <h2>문의</h2>
-      <p>문의는 GitHub 저장소 이슈 또는 프로필에 공개된 연락 경로를 통해 남길 수 있습니다.</p>
-    </section>
+      <p><a href="https://github.com/jeiel85/daddy-heart-journal/issues">GitHub 저장소의 이슈</a></p>
+    </main>
   </body>
 </html>
